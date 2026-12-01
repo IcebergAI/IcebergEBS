@@ -5,7 +5,7 @@ name: iceberg-ebs
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     # Postgres' entrypoint needs its default caps to chown PGDATA and drop to the
     # postgres user, so caps are NOT dropped here; just block privilege escalation.
     security_opt:
@@ -229,7 +229,7 @@ services:
     # Dumps are custom-format (-Fc, compressed + selective restore) written atomically
     # (.tmp then mv) so a half-written file is never a restore candidate, with retention
     # of BACKUP_RETENTION_DAYS. RPO ≈ BACKUP_INTERVAL_SECONDS (default nightly → ≤24h loss).
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     security_opt:
       - no-new-privileges:true
     cap_drop:
